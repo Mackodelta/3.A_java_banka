@@ -2,6 +2,9 @@ package accounts.accountFactories;
 
 import Currency.CurrencyType;
 import accounts.*;
+import com.google.inject.Inject;
+import com.google.inject.name.Named;
+import notifiers.Notifier;
 import people.Owner;
 
 import java.util.Objects;
@@ -9,14 +12,13 @@ import java.util.Objects;
 public class StudentAccountFactory implements BankAccountFactory {
     private final String school;
     private final AccountNumberGeneratorFactory generatorFactory;
-    public StudentAccountFactory(String school) {
-        this(school, new AccountNumberGeneratorFactory(
-                new SimpleAccountCreationLogger(),
-                new TimestampedAccountCreationLogger()
-        ));
-    }
+    private final Notifier notifier;
 
-    public StudentAccountFactory(String school, AccountNumberGeneratorFactory generatorFactory) {
+
+    @Inject
+    public StudentAccountFactory(@Named("email") Notifier notifier, @Named("school") String school,
+                                 AccountNumberGeneratorFactory generatorFactory) {
+        this.notifier = Objects.requireNonNull(notifier, "notifier must not be null");
         this.school = Objects.requireNonNull(school, "school must not be null");
         this.generatorFactory = Objects.requireNonNull(generatorFactory, "generatorFactory must not be null");
     }

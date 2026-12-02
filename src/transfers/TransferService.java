@@ -1,11 +1,13 @@
 package transfers;
 import accounts.BankAccount;
 import accounts.BusinessAccount;
+import com.google.inject.Inject;
 
 public class TransferService {
     private final TransferLoggerService loggerService;
     private final TransactionFactory transactionFactory;
 
+    @Inject
     public TransferService(TransferLoggerService loggerService, TransactionFactory transactionFactory) {
         this.loggerService = loggerService;
         this.transactionFactory = transactionFactory;

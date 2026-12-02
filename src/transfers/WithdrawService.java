@@ -2,6 +2,8 @@ package transfers;
 import accounts.BankAccount;
 import accounts.BusinessAccount;
 import accounts.StudentAccount;
+import com.google.inject.Inject;
+import com.google.inject.name.Named;
 import notifiers.ConsoleNotifier;
 import notifiers.Notifier;
 
@@ -10,13 +12,15 @@ public class WithdrawService {
     private static final float BUSINESS_ACCOUNT_SUB_FEE = 0.1f;
     private static final float STUDENT_ACCOUNT_LIMIT = -5000;
 
-    private final Notifier notifier = new ConsoleNotifier();
+    private final Notifier notifier;
     private final TransferLoggerService loggerService;
     private final TransactionFactory transactionFactory;
 
-    public WithdrawService(TransferLoggerService loggerService, TransactionFactory transactionFactory) {
+    @Inject
+    public WithdrawService(TransferLoggerService loggerService, TransactionFactory transactionFactory, @Named("console") Notifier notifier) {
         this.loggerService = loggerService;
         this.transactionFactory = transactionFactory;
+        this.notifier = notifier;
     }
 
     public void withdraw(Withdraw withdrawObject, double amount) {

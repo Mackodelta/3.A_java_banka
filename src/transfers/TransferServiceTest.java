@@ -3,9 +3,12 @@ package transfers;
 import accounts.BusinessAccount;
 import accounts.CurrentAccount;
 import accounts.StudentAccount;
+import notifiers.ConsoleNotifier;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import people.Owner;
+
+import java.util.ArrayList;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -18,7 +21,10 @@ class TransferServiceTest {
 
     @BeforeEach
     public void setUp() {
-        this.withdrawService = new WithdrawService();
+        this.withdrawService = new WithdrawService(
+                new TransferLoggerService(new ArrayList<>()),
+                new TransactionFactory(),
+                new ConsoleNotifier());
         owner = new Owner("Jan", "Novak");
     }
 

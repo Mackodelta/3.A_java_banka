@@ -6,7 +6,6 @@ import notifiers.Notifier;
 import people.Owner;
 import transfers.Withdraw;
 
-// kod banky  2010
 
 public abstract class BankAccount implements Withdraw {
     protected String uuid = java.util.UUID.randomUUID().toString();
@@ -15,7 +14,7 @@ public abstract class BankAccount implements Withdraw {
     protected double balance;
     protected CurrencyType currency = CurrencyType.CZK;
 
-    protected Notifier notifier = new EmailNotifier();
+    protected Notifier notifier;
 
     public BankAccount(String uuid, String accountNumber, Owner owner) {
         this.uuid = uuid;
@@ -32,7 +31,7 @@ public abstract class BankAccount implements Withdraw {
         this.owner = owner;
         this.balance = balance;
     }
-    // NOVÝ
+
     public BankAccount(Owner owner, double balance, CurrencyType currency) {
         this.owner = owner;
         this.balance = balance;
@@ -47,7 +46,10 @@ public abstract class BankAccount implements Withdraw {
         this.currency = currency;
     }
 
-    // NOVÉ metody
+    public void setNotifier(Notifier notifier) {
+        this.notifier = notifier;
+    }
+
     public CurrencyType getCurrency() {
         return currency;
     }
@@ -56,7 +58,7 @@ public abstract class BankAccount implements Withdraw {
         return currency.convertTo(balance, target);
     }
 
-    // řádek do výpisu: měna účtu + přepočet do jedné další měny
+
     public String formatBalance(CurrencyType target) {
         return String.format("%.2f %s (≈ %.2f %s)",
                 balance, currency, getBalanceIn(target), target);
