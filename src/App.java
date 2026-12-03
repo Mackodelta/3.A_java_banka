@@ -7,6 +7,7 @@ import accounts.accountFactories.StudentAccountFactory;
 import com.google.inject.Inject;
 import creditCards.CreditCard;
 import creditCards.CreditCardFactory;
+import interest.InterestService;
 import people.Owner;
 import transfers.*;
 
@@ -22,6 +23,8 @@ public class App {
     private final SavingsAccountFactory savingsAccountFactory;
     private final StudentAccountFactory studentAccountFactory;
     private final CreditCardFactory creditCardFactory;
+    private final AccountService accountService;
+    private final InterestService interestService;
 
     @Inject
     public App(TransferLoggerService loggerService,
@@ -31,7 +34,9 @@ public class App {
                BussinessAccountFactory bussinessAccountFactory,
                SavingsAccountFactory savingsAccountFactory,
                StudentAccountFactory studentAccountFactory,
-               CreditCardFactory creditCardFactory) {
+               CreditCardFactory creditCardFactory,
+               AccountService accountService,
+               InterestService interestService) {
         this.loggerService = loggerService;
         this.withdrawService = withdrawService;
         this.transferService = transferService;
@@ -40,6 +45,8 @@ public class App {
         this.savingsAccountFactory = savingsAccountFactory;
         this.studentAccountFactory = studentAccountFactory;
         this.creditCardFactory = creditCardFactory;
+        this.accountService = accountService;
+        this.interestService = interestService;
     }
 
     public void run() {
@@ -55,6 +62,7 @@ public class App {
 
         BankAccount robuxAccount = savingsAccountFactory.create(owner, 1000, CurrencyType.ROBUX);
         accounts.add(robuxAccount);
+        accountService.register(robuxAccount);
 
         for (BankAccount account : accounts) {
             if (account instanceof InterestPoint) {
@@ -82,5 +90,16 @@ public class App {
         withdrawService.withdraw(creditCard, 100);
 
         System.out.println("balance: " + bankAccount.getBalance());
+
+        while (true){
+            interestService.applyInterest();
+            loggerService.printStatement(robuxAccount, CurrencyType.CZK);
+            try {
+                Thread.sleep(60_000);
+            } catch (InterruptedException e) {
+                break;
+            }
+        }
+
     }
 }

@@ -1,6 +1,7 @@
 package di;
 
 import accounts.AccountCreationLogger;
+import accounts.BankAccount;
 import accounts.SimpleAccountCreationLogger;
 import accounts.TimestampedAccountCreationLogger;
 import com.google.inject.AbstractModule;
@@ -28,6 +29,12 @@ public class BankModule extends AbstractModule {
     @Provides
     @Singleton
     List<Transaction> provideTransactions(){
+        return new ArrayList<>();
+    }
+
+    @Provides
+    @Singleton
+    List<BankAccount> provideAccounts() {
         return new ArrayList<>();
     }
 }
